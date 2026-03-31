@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Tarif Remote · Farik SANOGO</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c141f;--bg2:#131d2b;--bg3:#1a2538;
+  --accent:#9dff09;--accent-dim:rgba(157,255,9,0.12);--accent-dim2:rgba(157,255,9,0.06);
+  --white:#fff;--muted:rgba(255,255,255,0.45);--muted2:rgba(255,255,255,0.2);
+  --border:rgba(255,255,255,0.08);--red:#e05252;--amber:#e8a030;--green:#3a9e6a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh;background:var(--bg);font-family:'Syne',sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;align-items:center;padding:0 16px 64px}
+
+.header{width:100%;max-width:680px;display:flex;align-items:center;justify-content:space-between;padding:28px 0 24px}
+.badge{width:36px;height:36px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--bg)}
+.header-right{text-align:right}
+.header-name{font-size:13px;font-weight:600}
+.header-role{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+
+.hero{width:100%;max-width:680px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:32px 28px;margin-bottom:16px}
+.hero-pretitle{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.hero-title{font-size:26px;font-weight:800;margin-bottom:8px}
+.hero-sub{font-size:13px;color:var(--muted);line-height:1.6}
+
+.calc-card{width:100%;max-width:680px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:16px}
+.section-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:16px}
+
+.form-group{margin-bottom:18px}
+.form-label{font-size:13px;font-weight:600;margin-bottom:8px;display:block}
+.form-hint{font-size:11px;color:var(--muted);margin-bottom:8px;font-family:'DM Mono',monospace}
+
+.select-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.select-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.option-btn{padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--muted);font-family:'Syne',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;text-align:left;line-height:1.4}
+.option-btn:hover{border-color:var(--muted2);color:var(--white)}
+.option-btn.selected{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);font-weight:600}
+.option-btn .opt-label{font-weight:700;display:block;margin-bottom:2px}
+.option-btn .opt-hint{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);display:block}
+.option-btn.selected .opt-hint{color:rgba(157,255,9,0.6)}
+
+.range-wrap{position:relative}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:99px;background:var(--border);outline:none;cursor:pointer;margin-bottom:8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid var(--bg);box-shadow:0 0 0 2px rgba(157,255,9,0.3)}
+.range-labels{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)}
+.range-val{font-family:'DM Mono',monospace;font-size:13px;color:var(--accent);font-weight:500;text-align:center;margin-bottom:8px}
+
+.currency-tabs{display:flex;gap:8px;margin-bottom:18px}
+.ctab{font-family:'DM Mono',monospace;font-size:11px;padding:6px 14px;border-radius:99px;border:1px solid var(--border);cursor:pointer;background:transparent;color:var(--muted);transition:all .2s}
+.ctab.active{border-color:rgba(157,255,9,0.4);color:var(--accent);background:var(--accent-dim)}
+
+/* RESULTS */
+.result-card{width:100%;max-width:680px;background:var(--bg2);border:1px solid rgba(157,255,9,0.2);border-radius:20px;padding:28px;margin-bottom:16px;display:none;animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.result-card.show{display:block}
+
+.result-hero{text-align:center;padding:24px 0 28px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.result-pretitle{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.result-main{font-size:52px;font-weight:800;color:var(--accent);letter-spacing:-2px;line-height:1;margin-bottom:6px}
+.result-period{font-size:14px;color:var(--muted)}
+.result-range{font-size:14px;color:var(--muted);margin-top:6px}
+
+.result-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.result-box{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.result-box-val{font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:var(--white);margin-bottom:4px}
+.result-box-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+.gauge-wrap{margin-bottom:20px}
+.gauge-label{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:6px}
+.gauge-track{height:8px;background:var(--border);border-radius:99px;overflow:hidden}
+.gauge-fill{height:100%;border-radius:99px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.gauge-fill.low{background:var(--red)}
+.gauge-fill.mid{background:var(--amber)}
+.gauge-fill.good{background:var(--accent)}
+
+.advice-block{background:var(--bg3);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.advice-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.advice-text{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.6}
+
+.btn-calc{display:block;width:100%;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--bg);background:var(--accent);border:none;border-radius:99px;padding:16px;cursor:pointer;transition:opacity .2s,transform .1s;margin-top:8px}
+.btn-calc:hover{opacity:.9;transform:translateY(-1px)}
+.btn-recalc{display:block;width:100%;font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--muted);background:var(--bg3);border:1px solid var(--border);border-radius:99px;padding:13px;cursor:pointer;transition:all .2s;margin-top:10px}
+.btn-recalc:hover{color:var(--white);border-color:var(--muted2)}
+
+.footer-section{width:100%;max-width:680px;background:linear-gradient(135deg,rgba(157,255,9,0.07),rgba(157,255,9,0.02));border:1px solid rgba(157,255,9,0.2);border-radius:16px;padding:24px;text-align:center}
+.footer-cta-title{font-size:17px;font-weight:800;margin-bottom:8px}
+.footer-cta-sub{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--bg);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:99px;text-decoration:none;transition:opacity .2s}
+.btn-wa:hover{opacity:.9}
+.footer{margin-top:32px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);text-align:center;opacity:.6}
+
+@media(max-width:480px){.result-grid{grid-template-columns:1fr 1fr}.select-grid-3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">FS</div>
+  <div class="header-right">
+    <div class="header-name">Farik SANOGO</div>
+    <div class="header-role">SMM Manager · Remote Worker</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-pretitle">✦ Pack Remote-Ready · Ressource 3/3</div>
+  <div class="hero-title">Calculateur de tarif remote</div>
+  <div class="hero-sub">Calcule ton tarif horaire et mensuel optimal selon ton profil, ta niche et le marché cible. Basé sur les données Upwork, LinkedIn et Toptal 2024.</div>
+</div>
+
+<!-- FORMULAIRE -->
+<div class="calc-card" id="form-card">
+  <div class="section-label">1. Ton profil</div>
+
+  <div class="form-group">
+    <label class="form-label">Ton domaine métier</label>
+    <div class="select-grid">
+      <button class="option-btn" onclick="select('domain','tech',this)"><span class="opt-label">💻 Tech & Dev</span><span class="opt-hint">Dev, Data, DevOps, IA</span></button>
+      <button class="option-btn" onclick="select('domain','design',this)"><span class="opt-label">🎨 Design & Créa</span><span class="opt-hint">UX/UI, Motion, Brand</span></button>
+      <button class="option-btn" onclick="select('domain','marketing',this)"><span class="opt-label">📣 Marketing</span><span class="opt-hint">SEO, Ads, SMM, Growth</span></button>
+      <button class="option-btn" onclick="select('domain','content',this)"><span class="opt-label">✍️ Rédaction</span><span class="opt-hint">Copywriting, Content</span></button>
+      <button class="option-btn" onclick="select('domain','pm',this)"><span class="opt-label">💼 Business & PM</span><span class="opt-hint">Chef projet, Product</span></button>
+      <button class="option-btn" onclick="select('domain','other',this)"><span class="opt-label">🌐 Autre</span><span class="opt-hint">Finance, RH, Juridique…</span></button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Ton niveau d'expérience</label>
+    <div class="select-grid-3">
+      <button class="option-btn" onclick="select('exp','junior',this)"><span class="opt-label">Junior</span><span class="opt-hint">0–2 ans</span></button>
+      <button class="option-btn" onclick="select('exp','mid',this)"><span class="opt-label">Confirmé</span><span class="opt-hint">2–5 ans</span></button>
+      <button class="option-btn" onclick="select('exp','senior',this)"><span class="opt-label">Senior</span><span class="opt-hint">5+ ans</span></button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Ton niveau de spécialisation</label>
+    <div class="select-grid-3">
+      <button class="option-btn" onclick="select('spec','generalist',this)"><span class="opt-label">Généraliste</span><span class="opt-hint">Touche à tout</span></button>
+      <button class="option-btn" onclick="select('spec','specialist',this)"><span class="opt-label">Spécialiste</span><span class="opt-hint">Niche définie</span></button>
+      <button class="option-btn" onclick="select('spec','expert',this)"><span class="opt-label">Expert niche</span><span class="opt-hint">Niche très précise</span></button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Marché cible</label>
+    <div class="select-grid">
+      <button class="option-btn" onclick="select('market','local',this)"><span class="opt-label">🌍 Marché local</span><span class="opt-hint">Afrique, MENA</span></button>
+      <button class="option-btn" onclick="select('market','europe',this)"><span class="opt-label">🇪🇺 Europe</span><span class="opt-hint">France, BE, CH, DE…</span></button>
+      <button class="option-btn" onclick="select('market','northamerica',this)"><span class="opt-label">🇺🇸 USA / Canada</span><span class="opt-hint">Marché premium</span></button>
+      <button class="option-btn" onclick="select('market','mixed',this)"><span class="opt-label">🌐 International</span><span class="opt-hint">Mix Europe + USA</span></button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Heures de travail souhaitées / semaine</label>
+    <div class="range-val" id="hours-val">35 heures / semaine</div>
+    <div class="range-wrap">
+      <input type="range" id="hours-range" min="10" max="50" value="35" step="5" oninput="updateHours()">
+      <div class="range-labels"><span>10h (part-time)</span><span>50h (full-time+)</span></div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Devise de résultat</label>
+    <div class="currency-tabs">
+      <button class="ctab active" onclick="selectCurrency('EUR',this)">EUR €</button>
+      <button class="ctab" onclick="selectCurrency('USD',this)">USD $</button>
+      <button class="ctab" onclick="selectCurrency('FCFA',this)">FCFA</button>
+    </div>
+  </div>
+
+  <button class="btn-calc" onclick="calculate()">Calculer mon tarif optimal →</button>
+</div>
+
+<!-- RÉSULTATS -->
+<div class="result-card" id="result-card">
+  <div class="result-hero">
+    <div class="result-pretitle">Ton tarif horaire optimal</div>
+    <div class="result-main" id="res-hourly">—</div>
+    <div class="result-period" id="res-currency-label">/heure</div>
+    <div class="result-range" id="res-range">Fourchette : — à —</div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result-box">
+      <div class="result-box-val" id="res-daily">—</div>
+      <div class="result-box-label">/ Jour</div>
+    </div>
+    <div class="result-box">
+      <div class="result-box-val" id="res-weekly">—</div>
+      <div class="result-box-label">/ Semaine</div>
+    </div>
+    <div class="result-box">
+      <div class="result-box-val" id="res-monthly">—</div>
+      <div class="result-box-label">/ Mois</div>
+    </div>
+  </div>
+
+  <div class="gauge-wrap">
+    <div class="gauge-label">
+      <span>Positionnement marché</span>
+      <span id="gauge-label-text">—</span>
+    </div>
+    <div class="gauge-track"><div class="gauge-fill" id="gauge-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="advice-block">
+    <div class="advice-title">✦ Recommandation Farik</div>
+    <div class="advice-text" id="advice-text">—</div>
+  </div>
+
+  <div class="advice-block" id="forfait-block">
+    <div class="advice-title">📦 Suggestion de forfait mensuel</div>
+    <div class="advice-text" id="forfait-text">—</div>
+  </div>
+
+  <button class="btn-recalc" onclick="recalc()">← Recalculer</button>
+</div>
+
+<div class="footer-section">
+  <div class="footer-cta-title">Tu veux valider ton positionnement tarifaire ?</div>
+  <div class="footer-cta-sub">Farik t'aide à définir ta stratégie de prix, à préparer ta négociation et à te positionner sur le bon segment du marché international.</div>
+  <a class="btn-wa" href="https://wa.me/2250748548085?text=Bonjour%20Farik%2C%20j%E2%80%99ai%20utilis%C3%A9%20le%20calculateur%20de%20tarif%20remote%20et%20j%E2%80%99aimerais%20valider%20mon%20positionnement%20avec%20toi." target="_blank">Me contacter sur WhatsApp</a>
+</div>
+
+<div class="footer">Calculateur Remote-Ready · Farik SANOGO · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="472126352e2c34262928202807202a262e2b6924282a">[email&#160;protected]</a></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const state = { domain: null, exp: null, spec: null, market: null, hours: 35, currency: 'EUR' };
+
+// Base rates in EUR/h
+const BASE = {
+  tech:      { junior: 25, mid: 45, senior: 75 },
+  design:    { junior: 20, mid: 38, senior: 65 },
+  marketing: { junior: 18, mid: 32, senior: 55 },
+  content:   { junior: 15, mid: 28, senior: 50 },
+  pm:        { junior: 22, mid: 40, senior: 70 },
+  other:     { junior: 15, mid: 28, senior: 48 },
+};
+
+const SPEC_MULT  = { generalist: 1, specialist: 1.3, expert: 1.6 };
+const MARKET_MULT = { local: 0.45, europe: 1, northamerica: 1.35, mixed: 1.15 };
+const CURRENCY = { EUR: { sym: '€', rate: 1 }, USD: { sym: '$', rate: 1.08 }, FCFA: { sym: 'F', rate: 655 } };
+
+function select(key, val, btn) {
+  state[key] = val;
+  btn.closest('.select-grid, .select-grid-3').querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function selectCurrency(c, btn) {
+  state.currency = c;
+  document.querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function updateHours() {
+  state.hours = parseInt(document.getElementById('hours-range').value);
+  document.getElementById('hours-val').textContent = state.hours + ' heures / semaine';
+}
+
+function fmt(n, currency) {
+  const { sym, rate } = CURRENCY[currency];
+  const val = Math.round(n * rate);
+  if (currency === 'FCFA') return val.toLocaleString('fr-FR') + ' F';
+  return sym + val.toLocaleString('fr-FR');
+}
+
+function calculate() {
+  if (!state.domain || !state.exp || !state.spec || !state.market) {
+    alert('Complète tous les champs pour obtenir ton tarif.'); return;
+  }
+  const base = BASE[state.domain][state.exp];
+  const rate = base * SPEC_MULT[state.spec] * MARKET_MULT[state.market];
+  const min  = rate * 0.8;
+  const max  = rate * 1.25;
+  const daily = rate * 8;
+  const weekly = rate * state.hours;
+  const monthly = weekly * 4.33;
+
+  const cur = state.currency;
+  document.getElementById('res-hourly').textContent = fmt(rate, cur);
+  document.getElementById('res-currency-label').textContent = '/ heure';
+  document.getElementById('res-range').textContent = `Fourchette : ${fmt(min, cur)} — ${fmt(max, cur)} / heure`;
+  document.getElementById('res-daily').textContent = fmt(daily, cur);
+  document.getElementById('res-weekly').textContent = fmt(weekly, cur);
+  document.getElementById('res-monthly').textContent = fmt(monthly, cur);
+
+  // Gauge
+  const maxPossible = BASE.tech.senior * SPEC_MULT.expert * MARKET_MULT.northamerica;
+  const pct = Math.min(Math.round((rate / maxPossible) * 100), 100);
+  const gf = document.getElementById('gauge-fill');
+  gf.style.width = pct + '%';
+  gf.className = 'gauge-fill ' + (pct < 30 ? 'low' : pct < 60 ? 'mid' : 'good');
+  const labels = { low: 'Entrée de marché', mid: 'Marché intermédiaire', good: 'Marché premium' };
+  document.getElementById('gauge-label-text').textContent = labels[pct < 30 ? 'low' : pct < 60 ? 'mid' : 'good'];
+
+  // Advice
+  const advices = {
+    junior: `Tu démarres — c'est normal d'être en entrée de gamme. Ton objectif dans les 6 premiers mois : décrocher 2–3 clients avec des résultats chiffrés. Ensuite, augmente ton tarif de 20–30% à chaque nouveau client.`,
+    mid:    `Ton tarif est compétitif. Pour atteindre le niveau senior, documente tes résultats sur chaque mission et travaille ta spécialisation. La prochaine hausse de tarif devrait intervenir après 3 missions concluantes.`,
+    senior: `Tu es dans la fourchette haute. Pour maintenir et dépasser ce niveau, tes propositions doivent clairement articuler la valeur business (ROI, gains de temps, revenus générés) — pas juste la compétence technique.`
+  };
+  document.getElementById('advice-text').textContent = advices[state.exp];
+
+  // Forfait suggestion
+  const forfait1 = Math.round(monthly * 0.4);
+  const forfait2 = Math.round(monthly * 0.7);
+  const forfait3 = Math.round(monthly);
+  document.getElementById('forfait-text').textContent =
+    `Starter : ${fmt(forfait1, cur)}/mois — services de base définis\n` +
+    `Growth : ${fmt(forfait2, cur)}/mois — prestation complète standard\n` +
+    `Premium : ${fmt(forfait3, cur)}/mois — accompagnement prioritaire + reporting`;
+
+  document.getElementById('form-card').style.display = 'none';
+  const rc = document.getElementById('result-card');
+  rc.classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracker de Missions Remote — Farik SANOGO</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c141f;--bg2:#131d2b;--bg3:#1a2538;
+  --accent:#9dff09;--accent-dim:rgba(157,255,9,0.1);
+  --white:#fff;--muted:rgba(255,255,255,0.45);--muted2:rgba(255,255,255,0.15);
+  --border:rgba(255,255,255,0.07);--radius:12px;
+  --red:#e63946;--orange:#ffa94d;--blue:#4dabf7;
+}
+html,body{min-height:100vh;background:var(--bg);color:var(--white);font-family:'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;align-items:center;padding:0 16px 60px}
+
+/* Header */
+.header{width:100%;max-width:1100px;display:flex;align-items:center;justify-content:space-between;padding:28px 0 20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-badge{width:40px;height:40px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--bg);font-size:14px}
+.logo-text h1{font-size:16px;font-weight:700}
+.logo-text p{font-size:11px;color:var(--muted)}
+.header-actions{display:flex;gap:10px}
+.btn-sm{padding:8px 16px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:opacity .2s,transform .1s}
+.btn-sm:hover{opacity:.85;transform:translateY(-1px)}
+.btn-accent{background:var(--accent);color:var(--bg)}
+.btn-ghost{background:var(--bg3);color:var(--white);border:1px solid var(--border)}
+
+/* Stats row */
+.stats-row{width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
+.stat-num{font-size:28px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:4px}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* Add form */
+.add-section{width:100%;max-width:1100px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.add-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px}
+.form-grid{display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1fr 1.2fr auto;gap:10px;align-items:end}
+.form-group label{display:block;font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;font-weight:600}
+.form-group input,.form-group select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--white);font-family:inherit;font-size:13px;padding:9px 12px;outline:none;transition:border-color .2s}
+.form-group input::placeholder{color:var(--muted)}
+.form-group input:focus,.form-group select:focus{border-color:var(--accent)}
+.btn-add{background:var(--accent);color:var(--bg);border:none;border-radius:8px;padding:9px 20px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:opacity .2s}
+.btn-add:hover{opacity:.9}
+
+/* Filters */
+.filters{width:100%;max-width:1100px;display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg2);color:var(--muted);transition:all .15s;font-family:inherit}
+.filter-btn.active,.filter-btn:hover{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+
+/* Table */
+.table-wrap{width:100%;max-width:1100px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.table-header{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 1fr 1.2fr 1fr auto;gap:0;background:var(--bg3);padding:12px 16px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.table-body{min-height:100px}
+.mission-row{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 1fr 1.2fr 1fr auto;gap:0;padding:12px 16px;border-bottom:1px solid var(--border);align-items:center;transition:background .12s}
+.mission-row:last-child{border-bottom:none}
+.mission-row:hover{background:rgba(255,255,255,.02)}
+.mission-name{font-weight:600;font-size:13px}
+.mission-client{font-size:12px;color:var(--muted)}
+.cell{font-size:13px;color:var(--white)}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.badge-prospection{background:rgba(77,171,247,0.12);color:#4dabf7;border:1px solid rgba(77,171,247,0.25)}
+.badge-proposition{background:rgba(255,169,77,0.12);color:#ffa94d;border:1px solid rgba(255,169,77,0.25)}
+.badge-en-cours{background:rgba(157,255,9,0.12);color:#9dff09;border:1px solid rgba(157,255,9,0.3)}
+.badge-gagne{background:rgba(157,255,9,0.2);color:#9dff09;border:1px solid rgba(157,255,9,0.4)}
+.badge-perdu{background:rgba(230,57,70,0.12);color:#e63946;border:1px solid rgba(230,57,70,0.25)}
+.badge-pause{background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border)}
+.platform-tag{font-size:11px;color:var(--muted)}
+.action-btns{display:flex;gap:6px}
+.btn-icon{width:28px;height:28px;border-radius:6px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:background .15s}
+.btn-edit{background:rgba(255,255,255,.06);color:var(--white)}
+.btn-edit:hover{background:rgba(255,255,255,.12)}
+.btn-del{background:rgba(230,57,70,0.08);color:var(--red)}
+.btn-del:hover{background:rgba(230,57,70,0.2)}
+.empty-state{padding:60px 20px;text-align:center;color:var(--muted)}
+.empty-icon{font-size:40px;margin-bottom:12px}
+.empty-text{font-size:14px;margin-bottom:6px;color:var(--white)}
+.empty-sub{font-size:12px}
+
+/* Revenue chart */
+.chart-section{width:100%;max-width:1100px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:20px}
+.chart-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:16px}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-bottom:4px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bar{width:100%;background:var(--accent-dim);border-radius:4px 4px 0 0;transition:background .2s;cursor:pointer;min-height:4px;border:1px solid rgba(157,255,9,0.2)}
+.bar:hover,.bar.active{background:var(--accent)}
+.bar-label{font-size:9px;color:var(--muted);text-align:center}
+.bar-val{font-size:9px;color:var(--accent);font-weight:700;text-align:center}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:28px;width:100%;max-width:480px;animation:popIn .2s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:20px;color:var(--accent)}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.modal-grid .full{grid-column:1/-1}
+.modal-label{font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;font-weight:600;display:block}
+.modal-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--white);font-family:inherit;font-size:13px;padding:10px 12px;outline:none;transition:border-color .2s}
+.modal-input:focus{border-color:var(--accent)}
+.modal-input::placeholder{color:var(--muted)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.btn-modal-cancel{padding:10px 20px;background:var(--bg3);border:1px solid var(--border);border-radius:99px;color:var(--white);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn-modal-save{padding:10px 24px;background:var(--accent);border:none;border-radius:99px;color:var(--bg);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.btn-modal-save:hover{opacity:.9}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg2);border:1px solid rgba(157,255,9,.35);color:var(--white);font-size:13px;font-weight:600;padding:11px 20px;border-radius:99px;z-index:9999;transition:transform .3s,opacity .3s;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* Footer */
+.footer{margin-top:32px;font-size:11px;color:var(--muted);text-align:center;opacity:.5}
+
+@media(max-width:768px){
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .table-header,.mission-row{grid-template-columns:2fr 1fr 1fr auto}
+  .th-platform,.th-amount,.th-date,.cell-platform,.cell-amount,.cell-date{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-badge">FS</div>
+    <div class="logo-text">
+      <h1>Tracker de Missions Remote</h1>
+      <p>Farik SANOGO · Pack Remote Premium</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-sm btn-ghost" onclick="exportCSV()">📥 Export CSV</button>
+    <button class="btn-sm btn-accent" onclick="openAdd()">+ Ajouter une mission</button>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-row" id="stats-row">
+  <div class="stat-card"><div class="stat-num" id="s-total">0</div><div class="stat-label">Missions totales</div></div>
+  <div class="stat-card"><div class="stat-num" id="s-active">0</div><div class="stat-label">En cours</div></div>
+  <div class="stat-card"><div class="stat-num" id="s-won">0</div><div class="stat-label">Gagnées</div></div>
+  <div class="stat-card"><div class="stat-num" id="s-revenue">0</div><div class="stat-label">CA total (XOF/€/$)</div></div>
+  <div class="stat-card"><div class="stat-num" id="s-rate">0%</div><div class="stat-label">Taux de conversion</div></div>
+</div>
+
+<!-- Filters -->
+<div class="filters">
+  <button class="filter-btn active" onclick="setFilter('all',this)">Toutes</button>
+  <button class="filter-btn" onclick="setFilter('prospection',this)">🔍 Prospection</button>
+  <button class="filter-btn" onclick="setFilter('proposition',this)">📝 Proposition envoyée</button>
+  <button class="filter-btn" onclick="setFilter('en-cours',this)">⚡ En cours</button>
+  <button class="filter-btn" onclick="setFilter('gagne',this)">✅ Gagnées</button>
+  <button class="filter-btn" onclick="setFilter('perdu',this)">❌ Perdues</button>
+</div>
+
+<!-- Table -->
+<div class="table-wrap">
+  <div class="table-header">
+    <div>Mission / Client</div>
+    <div class="th-platform">Plateforme</div>
+    <div>Statut</div>
+    <div class="th-amount">Montant</div>
+    <div>Priorité</div>
+    <div class="th-date">Date contact</div>
+    <div>Suivi</div>
+    <div></div>
+  </div>
+  <div class="table-body" id="table-body"></div>
+</div>
+
+<!-- Chart -->
+<div class="chart-section">
+  <div class="chart-title">Répartition par statut</div>
+  <div class="chart-bars" id="chart-bars"></div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">+ Nouvelle Mission</div>
+    <div class="modal-grid">
+      <div class="full">
+        <label class="modal-label">Nom de la mission *</label>
+        <input class="modal-input" id="m-name" placeholder="Ex: Gestion RS Instagram — Boutique XY">
+      </div>
+      <div>
+        <label class="modal-label">Client / Entreprise</label>
+        <input class="modal-input" id="m-client" placeholder="Nom du client">
+      </div>
+      <div>
+        <label class="modal-label">Plateforme</label>
+        <select class="modal-input" id="m-platform">
+          <option value="">— Choisir —</option>
+          <option>Upwork</option><option>Fiverr</option><option>Malt</option>
+          <option>Toptal</option><option>LinkedIn</option><option>Recommandation</option>
+          <option>Prospection directe</option><option>We Work Remotely</option><option>Autre</option>
+        </select>
+      </div>
+      <div>
+        <label class="modal-label">Statut</label>
+        <select class="modal-input" id="m-status">
+          <option value="prospection">🔍 Prospection</option>
+          <option value="proposition">📝 Proposition envoyée</option>
+          <option value="en-cours">⚡ En cours</option>
+          <option value="gagne">✅ Gagnée</option>
+          <option value="perdu">❌ Perdue</option>
+          <option value="pause">⏸ En pause</option>
+        </select>
+      </div>
+      <div>
+        <label class="modal-label">Montant (XOF/€/$)</label>
+        <input class="modal-input" id="m-amount" type="number" placeholder="0">
+      </div>
+      <div>
+        <label class="modal-label">Priorité</label>
+        <select class="modal-input" id="m-priority">
+          <option value="haute">🔴 Haute</option>
+          <option value="moyenne" selected>🟡 Moyenne</option>
+          <option value="basse">🟢 Basse</option>
+        </select>
+      </div>
+      <div>
+        <label class="modal-label">Date de contact</label>
+        <input class="modal-input" id="m-date" type="date">
+      </div>
+      <div>
+        <label class="modal-label">Prochain suivi</label>
+        <input class="modal-input" id="m-followup" type="date">
+      </div>
+      <div class="full">
+        <label class="modal-label">Notes</label>
+        <input class="modal-input" id="m-notes" placeholder="Infos supplémentaires, liens, contacts...">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-modal-save" onclick="saveMission()">Sauvegarder ✓</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="footer">Pack Remote Premium · Farik SANOGO · fariksanogo@gmail.com · wa.me/2250748548085</div>
+
+<script>
+let missions = JSON.parse(localStorage.getItem('rm_missions') || '[]');
+let editId = null;
+let currentFilter = 'all';
+
+const STATUS_LABELS = {
+  'prospection': '🔍 Prospection',
+  'proposition': '📝 Proposition',
+  'en-cours': '⚡ En cours',
+  'gagne': '✅ Gagnée',
+  'perdu': '❌ Perdue',
+  'pause': '⏸ Pause',
+};
+const PRIORITY_ICONS = { 'haute': '🔴', 'moyenne': '🟡', 'basse': '🟢' };
+
+function save() {
+  localStorage.setItem('rm_missions', JSON.stringify(missions));
+}
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+function openAdd() {
+  editId = null;
+  document.getElementById('modal-title').textContent = '+ Nouvelle Mission';
+  ['m-name','m-client','m-notes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('m-platform').value = '';
+  document.getElementById('m-status').value = 'prospection';
+  document.getElementById('m-priority').value = 'moyenne';
+  document.getElementById('m-amount').value = '';
+  document.getElementById('m-date').value = new Date().toISOString().slice(0,10);
+  document.getElementById('m-followup').value = '';
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function openEdit(id) {
+  const m = missions.find(x => x.id === id);
+  if (!m) return;
+  editId = id;
+  document.getElementById('modal-title').textContent = '✏️ Modifier la mission';
+  document.getElementById('m-name').value = m.name || '';
+  document.getElementById('m-client').value = m.client || '';
+  document.getElementById('m-platform').value = m.platform || '';
+  document.getElementById('m-status').value = m.status || 'prospection';
+  document.getElementById('m-priority').value = m.priority || 'moyenne';
+  document.getElementById('m-amount').value = m.amount || '';
+  document.getElementById('m-date').value = m.date || '';
+  document.getElementById('m-followup').value = m.followup || '';
+  document.getElementById('m-notes').value = m.notes || '';
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function saveMission() {
+  const name = document.getElementById('m-name').value.trim();
+  if (!name) { toast('⚠️ Le nom de la mission est requis'); return; }
+  const m = {
+    id: editId || uid(),
+    name, client: document.getElementById('m-client').value.trim(),
+    platform: document.getElementById('m-platform').value,
+    status: document.getElementById('m-status').value,
+    priority: document.getElementById('m-priority').value,
+    amount: parseInt(document.getElementById('m-amount').value) || 0,
+    date: document.getElementById('m-date').value,
+    followup: document.getElementById('m-followup').value,
+    notes: document.getElementById('m-notes').value.trim(),
+    createdAt: editId ? (missions.find(x=>x.id===editId)?.createdAt || Date.now()) : Date.now(),
+  };
+  if (editId) {
+    const idx = missions.findIndex(x => x.id === editId);
+    missions[idx] = m;
+    toast('✓ Mission mise à jour');
+  } else {
+    missions.unshift(m);
+    toast('✓ Mission ajoutée');
+  }
+  save(); closeModal(); render();
+}
+
+function deleteMission(id) {
+  if (!confirm('Supprimer cette mission ?')) return;
+  missions = missions.filter(x => x.id !== id);
+  save(); render(); toast('Mission supprimée');
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function filtered() {
+  if (currentFilter === 'all') return missions;
+  return missions.filter(m => m.status === currentFilter);
+}
+
+function render() {
+  const list = filtered();
+  const body = document.getElementById('table-body');
+  if (!list.length) {
+    body.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">Aucune mission trouvée</div><div class="empty-sub">Clique sur "+ Ajouter une mission" pour commencer</div></div>`;
+  } else {
+    body.innerHTML = list.map(m => {
+      const today = new Date().toISOString().slice(0,10);
+      const overdue = m.followup && m.followup < today && m.status !== 'gagne' && m.status !== 'perdu';
+      return `<div class="mission-row">
+        <div>
+          <div class="mission-name">${esc(m.name)}</div>
+          <div class="mission-client">${esc(m.client)}</div>
+          ${m.notes ? `<div style="font-size:10px;color:var(--muted);margin-top:2px;">${esc(m.notes.slice(0,50))}${m.notes.length>50?'...':''}</div>` : ''}
+        </div>
+        <div class="cell cell-platform"><span class="platform-tag">${esc(m.platform)}</span></div>
+        <div><span class="badge badge-${m.status}">${STATUS_LABELS[m.status]||m.status}</span></div>
+        <div class="cell cell-amount">${m.amount ? m.amount.toLocaleString('fr-FR') : '—'}</div>
+        <div class="cell">${PRIORITY_ICONS[m.priority]||'—'} ${(m.priority||'').charAt(0).toUpperCase()+(m.priority||'').slice(1)}</div>
+        <div class="cell cell-date" style="font-size:11px;color:var(--muted)">${m.date ? new Date(m.date).toLocaleDateString('fr-FR') : '—'}</div>
+        <div class="cell" style="font-size:11px;${overdue?'color:#e63946;font-weight:700':m.followup?'color:var(--accent)':'color:var(--muted)'}">
+          ${m.followup ? (overdue ? '⚠️ ' : '📅 ') + new Date(m.followup).toLocaleDateString('fr-FR') : '—'}
+        </div>
+        <div class="action-btns">
+          <button class="btn-icon btn-edit" onclick="openEdit('${m.id}')" title="Modifier">✏️</button>
+          <button class="btn-icon btn-del" onclick="deleteMission('${m.id}')" title="Supprimer">🗑</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  updateStats();
+  updateChart();
+}
+
+function updateStats() {
+  const total = missions.length;
+  const active = missions.filter(m => m.status === 'en-cours').length;
+  const won = missions.filter(m => m.status === 'gagne').length;
+  const revenue = missions.filter(m => m.status === 'gagne').reduce((a,m) => a + (m.amount||0), 0);
+  const closed = missions.filter(m => m.status === 'gagne' || m.status === 'perdu').length;
+  const rate = closed > 0 ? Math.round((won/closed)*100) : 0;
+  document.getElementById('s-total').textContent = total;
+  document.getElementById('s-active').textContent = active;
+  document.getElementById('s-won').textContent = won;
+  document.getElementById('s-revenue').textContent = revenue.toLocaleString('fr-FR');
+  document.getElementById('s-rate').textContent = rate + '%';
+}
+
+function updateChart() {
+  const statuses = ['prospection','proposition','en-cours','gagne','perdu','pause'];
+  const labels = ['Prosp.','Propos.','En cours','Gagnées','Perdues','Pause'];
+  const counts = statuses.map(st => missions.filter(m => m.status === st).length);
+  const max = Math.max(...counts, 1);
+  const bars = document.getElementById('chart-bars');
+  bars.innerHTML = statuses.map((st, i) => {
+    const pct = Math.round((counts[i]/max)*100);
+    return `<div class="bar-wrap">
+      <div class="bar-val">${counts[i]}</div>
+      <div class="bar" style="height:${Math.max(pct,3)}%" title="${labels[i]}: ${counts[i]}"></div>
+      <div class="bar-label">${labels[i]}</div>
+    </div>`;
+  }).join('');
+}
+
+function exportCSV() {
+  if (!missions.length) { toast('⚠️ Aucune mission à exporter'); return; }
+  const headers = ['Nom','Client','Plateforme','Statut','Montant','Priorite','Date contact','Prochain suivi','Notes'];
+  const rows = missions.map(m => [
+    m.name, m.client, m.platform, m.status, m.amount, m.priority, m.date, m.followup, m.notes
+  ].map(v => `"${(v||'').toString().replace(/"/g,'""')}"`));
+  const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+  const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `missions-remote-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('✓ Export CSV téléchargé');
+}
+
+function esc(str) {
+  return (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Close modal on overlay click
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Seed demo data if empty
+if (!missions.length) {
+  const demo = [
+    {id:uid(),name:'Gestion Instagram — Boutique Mode',client:'Alima Store',platform:'Malt',status:'en-cours',priority:'haute',amount:250000,date:'2025-10-01',followup:'2025-10-15',notes:'Rapport mensuel a livrer le 15',createdAt:Date.now()-5e6},
+    {id:uid(),name:'Copywriting Landing Page SaaS',client:'TechAfrica',platform:'Upwork',status:'proposition',priority:'haute',amount:150000,date:'2025-10-05',followup:'2025-10-12',notes:'En attente de retour client',createdAt:Date.now()-3e6},
+    {id:uid(),name:'Community Management — Restaurant',client:'Le Foyer CI',platform:'Prospection directe',status:'gagne',priority:'moyenne',amount:80000,date:'2025-09-15',followup:'',notes:'Mission recurrente — 3 mois',createdAt:Date.now()-8e6},
+    {id:uid(),name:'SEO Audit — E-commerce',client:'ShopAfrica',platform:'LinkedIn',status:'gagne',priority:'moyenne',amount:200000,date:'2025-09-01',followup:'',notes:'Mission terminee — super feedback',createdAt:Date.now()-1e7},
+    {id:uid(),name:'Formation Social Media',client:'Startup Hub Abidjan',platform:'Recommandation',status:'prospection',priority:'basse',amount:0,date:'2025-10-08',followup:'2025-10-20',notes:'Premier contact — a qualifier',createdAt:Date.now()-1e6},
+  ];
+  missions = demo; save();
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Remote-Ready — 47 Actions · Farik SANOGO</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── DESIGN SYSTEM (canonical tokens) ── */
+:root {
+  --bg:#0c141f; --bg2:#131d2b; --bg3:#1a2538;
+  --accent:#9dff09; --accent-dim:rgba(157,255,9,0.12); --accent-dim2:rgba(157,255,9,0.05);
+  --white:#fff; --muted:rgba(255,255,255,0.45); --muted2:rgba(255,255,255,0.2);
+  --border:rgba(255,255,255,0.08); --radius:14px;
+  --red:#e05252; --amber:#e8a030; --green:#3a9e6a; --blue:#4dabf7;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh;background:var(--bg);font-family:'Syne',sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;align-items:center;padding:0 16px 80px}
+
+/* ── HEADER ── */
+.header{width:100%;max-width:680px;display:flex;align-items:center;justify-content:space-between;padding:28px 0 24px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-badge{width:36px;height:36px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--bg)}
+.logo-name{font-size:13px;font-weight:700}
+.logo-role{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:1px}
+.header-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(157,255,9,0.25);border-radius:99px;padding:4px 12px;text-transform:uppercase}
+
+/* ── HERO CARD ── */
+.hero{width:100%;max-width:680px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:32px 28px 28px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-40px;width:300px;height:300px;background:radial-gradient(circle,rgba(157,255,9,0.07) 0%,transparent 70%);pointer-events:none}
+.hero-pretitle{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.hero-title{font-size:clamp(22px,4vw,28px);font-weight:800;line-height:1.2;margin-bottom:8px}
+.hero-sub{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:24px;max-width:480px}
+
+/* ── LEVEL BADGE ── */
+.level-row{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.level-badge{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;border:1px solid;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;transition:all .4s}
+.level-badge .level-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.level-score{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted)}
+
+/* ── GLOBAL PROGRESS ── */
+.progress-block{margin-bottom:6px}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.progress-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent)}
+.progress-pct{font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:var(--white)}
+.bar-track{height:7px;background:var(--border);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.bar-accent{background:var(--accent)}
+
+/* ── CHIPS ── */
+.score-chips{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.chip{font-family:'DM Mono',monospace;font-size:9px;padding:3px 10px;border-radius:99px;border:1px solid;letter-spacing:.06em;transition:all .3s}
+.chip-done{border-color:rgba(157,255,9,0.4);color:var(--accent);background:var(--accent-dim)}
+.chip-active{border-color:rgba(232,160,48,0.4);color:var(--amber);background:rgba(232,160,48,0.08)}
+.chip-todo{border-color:var(--border);color:var(--muted);background:transparent}
+
+/* ── RESET ── */
+.hero-footer{display:flex;align-items:center;justify-content:space-between;margin-top:20px;flex-wrap:wrap;gap:10px}
+.reset-btn{font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);background:none;border:1px solid var(--border);border-radius:99px;padding:6px 14px;cursor:pointer;transition:all .2s}
+.reset-btn:hover{color:var(--white);border-color:var(--muted2)}
+.share-btn{font-family:'Syne',sans-serif;font-size:11px;color:var(--bg);background:var(--accent);border:none;border-radius:99px;padding:6px 14px;cursor:pointer;font-weight:700;transition:opacity .2s}
+.share-btn:hover{opacity:.85}
+
+/* ── PHASE BLOCKS ── */
+.phase-block{width:100%;max-width:680px;margin-bottom:10px}
+.phase-header{display:flex;align-items:center;gap:12px;padding:15px 20px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;cursor:pointer;transition:border-color .2s;user-select:none}
+.phase-header.collapsed{border-radius:var(--radius)}
+.phase-header:hover{border-color:var(--muted2)}
+.phase-header.active{border-color:rgba(157,255,9,0.3)}
+.phase-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.phase-dot-0{background:var(--red)}
+.phase-dot-1{background:var(--amber)}
+.phase-dot-2{background:var(--green)}
+.phase-dot-3{background:var(--accent)}
+.phase-info{flex:1;min-width:0}
+.phase-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phase-days{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
+.phase-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.phase-mini-bar{width:48px;height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+.phase-mini-fill{height:100%;border-radius:99px;transition:width .5s ease}
+.phase-progress-txt{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);min-width:28px;text-align:right}
+.phase-chevron{font-size:10px;color:var(--muted);transition:transform .25s;margin-left:4px}
+.phase-header.active .phase-chevron{transform:rotate(180deg)}
+
+/* ── PHASE ITEMS ── */
+.phase-items{background:var(--bg2);border:1px solid rgba(157,255,9,0.15);border-top:none;border-radius:0 0 var(--radius) var(--radius);overflow:hidden;max-height:0;transition:max-height .35s cubic-bezier(.4,0,.2,1)}
+.phase-items.open{max-height:2000px}
+
+.item{display:flex;align-items:flex-start;gap:14px;padding:13px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;position:relative}
+.item:last-child{border-bottom:none}
+.item:hover{background:rgba(255,255,255,0.025)}
+.item.done{background:var(--accent-dim2)}
+.checkbox{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--muted2);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.item.done .checkbox{background:var(--accent);border-color:var(--accent)}
+.check-icon{font-size:11px;color:var(--bg);opacity:0;transition:opacity .15s}
+.item.done .check-icon{opacity:1}
+.item-content{flex:1}
+.item-text{font-size:13px;line-height:1.55;transition:color .2s}
+.item.done .item-text{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(157,255,9,0.35)}
+.item-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.06em;padding:2px 7px;border-radius:99px;margin-top:5px;text-transform:uppercase}
+.tag-linkedin{background:rgba(0,119,181,0.18);color:#5ba8d0}
+.tag-portfolio{background:rgba(157,255,9,0.1);color:var(--accent)}
+.tag-outils{background:rgba(232,160,48,0.12);color:var(--amber)}
+.tag-prospection{background:rgba(58,158,106,0.12);color:var(--green)}
+.tag-entretien{background:rgba(224,82,82,0.12);color:var(--red)}
+.tag-mindset{background:rgba(255,255,255,0.06);color:var(--muted)}
+
+/* ── FOOTER CTA ── */
+.footer-cta{width:100%;max-width:680px;background:linear-gradient(135deg,rgba(157,255,9,0.07),rgba(157,255,9,0.02));border:1px solid rgba(157,255,9,0.2);border-radius:20px;padding:28px 24px;text-align:center;margin-top:14px;position:relative;overflow:hidden}
+.footer-cta::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:200px;height:200px;background:radial-gradient(circle,rgba(157,255,9,0.08),transparent 70%);pointer-events:none}
+.footer-cta-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;background:var(--accent-dim);border:1px solid rgba(157,255,9,0.3);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+.footer-cta-title{font-size:18px;font-weight:800;margin-bottom:8px}
+.footer-cta-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--bg);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;padding:12px 24px;border-radius:99px;text-decoration:none;transition:opacity .2s,transform .15s;box-shadow:0 0 24px rgba(157,255,9,0.15)}
+.btn-wa:hover{opacity:.9;transform:translateY(-2px)}
+
+.footer{margin-top:32px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);text-align:center;opacity:.55}
+
+/* ── CELEBRATION OVERLAY ── */
+.celebration{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none}
+.celebration.active{display:block}
+.celebration-banner{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg2);border:1px solid rgba(157,255,9,0.4);border-radius:20px;padding:40px 48px;text-align:center;pointer-events:all;z-index:10000;box-shadow:0 0 60px rgba(157,255,9,0.2);animation:popIn .4s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{opacity:0;transform:translate(-50%,-50%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.celebration-emoji{font-size:52px;margin-bottom:16px;display:block}
+.celebration-title{font-size:22px;font-weight:800;margin-bottom:8px}
+.celebration-title span{color:var(--accent)}
+.celebration-sub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:24px}
+.celebration-close{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--bg);background:var(--accent);border:none;border-radius:99px;padding:10px 24px;cursor:pointer}
+
+/* ── ANIMATIONS ── */
+.phase-block{animation:fadeUp .35s ease both}
+.phase-block:nth-child(1){animation-delay:.05s}
+.phase-block:nth-child(2){animation-delay:.1s}
+.phase-block:nth-child(3){animation-delay:.15s}
+.phase-block:nth-child(4){animation-delay:.2s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:540px){
+  .hero{padding:24px 20px 20px}
+  .phase-header{padding:12px 16px}
+  .item{padding:12px 16px}
+  .phase-mini-bar{display:none}
+  .celebration-banner{padding:28px 24px;width:calc(100% - 32px)}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-badge">FS</div>
+    <div>
+      <div class="logo-name">Farik SANOGO</div>
+      <div class="logo-role">SMM Manager · Coach Remote</div>
+    </div>
+  </div>
+  <div class="header-tag">✦ Pack Remote Premium</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pretitle">✦ Checklist · 47 actions Remote-Ready</div>
+  <div class="hero-title">Ta feuille de route<br>vers le remote.</div>
+  <div class="hero-sub">Coche chaque action au fur et à mesure. Ta progression est sauvegardée automatiquement. Chaque phase débloquée te rapproche de ta première mission remote.</div>
+
+  <div class="level-row">
+    <div class="level-badge" id="level-badge">
+      <div class="level-dot" id="level-dot"></div>
+      <span id="level-label">–</span>
+    </div>
+    <div class="level-score" id="level-score"></div>
+  </div>
+
+  <div class="progress-block">
+    <div class="progress-meta">
+      <span class="progress-label">Progression globale</span>
+      <span class="progress-pct" id="global-pct">0%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill bar-accent" id="global-bar" style="width:0%"></div></div>
+  </div>
+
+  <div class="score-chips" id="score-chips"></div>
+
+  <div class="hero-footer">
+    <button class="reset-btn" onclick="resetAll()">↺ Réinitialiser</button>
+    <button class="share-btn" onclick="shareProgress()">↗ Partager ma progression</button>
+  </div>
+</div>
+
+<!-- PHASES (generated by JS) -->
+<div id="phases-container"></div>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <div class="footer-cta-badge">🔥 Coaching 1:1</div>
+  <div class="footer-cta-title">Tu veux cocher tout ça en 30 jours ?</div>
+  <div class="footer-cta-sub">Farik t'accompagne personnellement avec un plan d'action sur-mesure — adapté à ton métier, ton niveau et tes objectifs.</div>
+  <a class="btn-wa" href="https://wa.me/2250748548085?text=Bonjour%20Farik%2C%20je%20travaille%20sur%20ma%20checklist%20Remote-Ready%20et%20je%20veux%20acc%C3%A9l%C3%A9rer.%20Tu%20peux%20m%E2%80%99aider%20%3F" target="_blank">💬 Me contacter sur WhatsApp</a>
+</div>
+
+<div class="footer">Checklist Remote-Ready · Pack Remote Premium · © 2025–2026 Farik SANOGO · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d0b6b1a2b9bba3b1bebfb7bf90b7bdb1b9bcfeb3bfbd">[email&#160;protected]</a></div>
+
+<!-- CELEBRATION OVERLAY -->
+<div class="celebration" id="celebration">
+  <div class="celebration-banner">
+    <span class="celebration-emoji">🎯</span>
+    <div class="celebration-title">Tu es <span>Remote-Ready</span> !</div>
+    <div class="celebration-sub">47 actions sur 47 complétées. Tu as fait ce que 95% des gens n'ont pas la discipline de faire.<br>La prochaine étape : décrocher ta première mission.</div>
+    <button class="celebration-close" onclick="closeCelebration()">🚀 Continuer</button>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ── DATA ── */
+const PHASES = [
+  {
+    name: "Diagnostic & Compréhension",
+    days: "Phase 0 · Jours 1–3",
+    dot: 0,
+    color: "#e05252",
+    items: [
+      { text: "Faire l'audit Remote Score complet (simulateur en ligne)", tag: "mindset" },
+      { text: "Lire et noter les résultats du simulateur avec les recommandations", tag: "mindset" },
+      { text: "Définir ton objectif remote précis (poste salarié / freelance / hybride)", tag: "mindset" },
+      { text: "Estimer ta timeline réaliste (30j / 60j / 90j) selon ton niveau actuel", tag: "mindset" },
+      { text: "Identifier les 3 secteurs ou types d'entreprises cibles", tag: "mindset" },
+    ]
+  },
+  {
+    name: "Fondations — Profil & Outils",
+    days: "Phase 1 · Jours 1–30",
+    dot: 1,
+    color: "#e8a030",
+    items: [
+      { text: "Rédiger ton Positioning Statement en 1 phrase (niche + client + résultat)", tag: "portfolio" },
+      { text: "Optimiser ta photo LinkedIn (fond neutre, lumière naturelle, regard caméra)", tag: "linkedin" },
+      { text: "Créer ou refaire ta bannière LinkedIn (positionnement en 3 secondes)", tag: "linkedin" },
+      { text: "Réécrire ton titre LinkedIn : Rôle | Spécialité | Résultat | Remote", tag: "linkedin" },
+      { text: "Rédiger ton résumé LinkedIn (accroche + preuves + CTA en 150–200 mots)", tag: "linkedin" },
+      { text: "Transformer chaque expérience en résultats chiffrés (avant/après)", tag: "linkedin" },
+      { text: "Ajouter 10–15 compétences spécifiques (pas génériques)", tag: "linkedin" },
+      { text: "Activer \"Open to Work\" en mode Remote sur LinkedIn", tag: "linkedin" },
+      { text: "Personnaliser ton URL LinkedIn (linkedin.com/in/ton-nom)", tag: "linkedin" },
+      { text: "Demander 3 recommandations à d'anciens collègues ou clients", tag: "linkedin" },
+      { text: "Créer ou mettre à jour ton portfolio en ligne (Notion, Behance, site perso)", tag: "portfolio" },
+      { text: "Documenter 3 projets avec : contexte + défi + solution + résultats chiffrés", tag: "portfolio" },
+      { text: "Créer un compte Notion et organiser ta recherche de mission", tag: "outils" },
+      { text: "Créer un compte Slack et apprendre les bases (canaux, threads, mentions)", tag: "outils" },
+      { text: "Tester Zoom ou Google Meet avec un interlocuteur externe", tag: "outils" },
+      { text: "Prendre en main Trello ou Asana pour gérer tes tâches", tag: "outils" },
+    ]
+  },
+  {
+    name: "Activation — Prospection",
+    days: "Phase 2 · Jours 30–60",
+    dot: 2,
+    color: "#3a9e6a",
+    items: [
+      { text: "Créer et optimiser ton profil Upwork ou Malt (selon ton profil)", tag: "prospection" },
+      { text: "S'inscrire sur la plateforme spécialisée de ton secteur (Toptal, Contra, etc.)", tag: "prospection" },
+      { text: "Activer les alertes d'offres remote sur LinkedIn (filtre \"Remote\")", tag: "prospection" },
+      { text: "S'inscrire sur We Work Remotely et Remote.co", tag: "prospection" },
+      { text: "Identifier 20 entreprises remote-friendly dans ta niche", tag: "prospection" },
+      { text: "Envoyer 10 demandes de connexion LinkedIn personnalisées / semaine", tag: "prospection" },
+      { text: "Écrire et publier ton premier post LinkedIn sur ton expertise", tag: "linkedin" },
+      { text: "Calculer ton tarif plancher ET ton tarif cible (en EUR ou USD)", tag: "prospection" },
+      { text: "Préparer ton pitch de 30 secondes (verbal pour les appels vidéo)", tag: "entretien" },
+      { text: "Rédiger 3 templates de messages de prospection (connexion, valeur, proposition)", tag: "prospection" },
+      { text: "Envoyer tes 5 premières candidatures ou propositions directes", tag: "prospection" },
+      { text: "Mettre en place un tableau de suivi des candidatures (Notion ou Airtable)", tag: "outils" },
+      { text: "Faire une publication LinkedIn 1x par semaine (routine à tenir)", tag: "linkedin" },
+    ]
+  },
+  {
+    name: "Conversion — Entretiens & Closing",
+    days: "Phase 3 · Jours 60–90",
+    dot: 3,
+    color: "#9dff09",
+    items: [
+      { text: "Tester ta connexion internet + éclairage + son avant tout entretien", tag: "entretien" },
+      { text: "Préparer les réponses aux 5 questions remote classiques", tag: "entretien" },
+      { text: "Entraîner ton pitch de présentation avec un proche (enregistre-toi)", tag: "entretien" },
+      { text: "Préparer 3 études de cas (STAR : Situation, Tâche, Action, Résultat)", tag: "entretien" },
+      { text: "Préparer tes questions à poser au recruteur (culture remote, outils, équipe)", tag: "entretien" },
+      { text: "Envoyer un message de suivi 24h après chaque entretien", tag: "entretien" },
+      { text: "Négocier ton tarif ou salaire sans baisser sous ton plancher", tag: "entretien" },
+      { text: "Signer ta première mission ou intégrer ton premier poste remote", tag: "mindset" },
+      { text: "Demander un témoignage client à l'issue de ta première mission", tag: "portfolio" },
+      { text: "Documenter ta mission en étude de cas pour ton portfolio", tag: "portfolio" },
+      { text: "Augmenter tes tarifs pour le prochain client (+15–20%)", tag: "prospection" },
+      { text: "Rejoindre une communauté remote de ton secteur (Slack, Discord, LinkedIn)", tag: "mindset" },
+      { text: "Planifier ta prochaine progression : spécialisation, forfaits ou scalabilité", tag: "mindset" },
+    ]
+  }
+];
+
+const TOTAL = PHASES.reduce((a, p) => a + p.items.length, 0);
+let state = {};
+let celebrationShown = false;
+
+/* ── LEVEL SYSTEM ── */
+const LEVELS = [
+  { min: 0,  max: 24,  label: "Débutant Remote",      color: "#e05252", bgColor: "rgba(224,82,82,0.1)",   borderColor: "rgba(224,82,82,0.3)",   dotColor: "#e05252" },
+  { min: 25, max: 49,  label: "En Construction",       color: "#e8a030", bgColor: "rgba(232,160,48,0.1)", borderColor: "rgba(232,160,48,0.3)",  dotColor: "#e8a030" },
+  { min: 50, max: 74,  label: "Remote-Capable",        color: "#4dabf7", bgColor: "rgba(77,171,247,0.1)", borderColor: "rgba(77,171,247,0.3)",  dotColor: "#4dabf7" },
+  { min: 75, max: 99,  label: "Presque Remote-Ready",  color: "#9dff09", bgColor: "rgba(157,255,9,0.1)",  borderColor: "rgba(157,255,9,0.3)",   dotColor: "#9dff09" },
+  { min: 100, max: 100, label: "✦ Remote-Ready",       color: "#9dff09", bgColor: "rgba(157,255,9,0.15)", borderColor: "rgba(157,255,9,0.5)",   dotColor: "#9dff09" },
+];
+
+/* ── STATE MANAGEMENT ── */
+function loadState() {
+  try { state = JSON.parse(localStorage.getItem('checklist-remote-v2') || '{}'); } catch(e) { state = {}; }
+  celebrationShown = !!localStorage.getItem('checklist-celebrated');
+}
+
+function saveState() {
+  try { localStorage.setItem('checklist-remote-v2', JSON.stringify(state)); } catch(e) {}
+}
+
+function getKey(pi, ii) { return `p${pi}_i${ii}`; }
+function countDone() { return Object.values(state).filter(Boolean).length; }
+
+/* ── UI UPDATES ── */
+function getLevel(pct) {
+  return LEVELS.find(l => pct >= l.min && pct <= l.max) || LEVELS[0];
+}
+
+function updateGlobal() {
+  const done = countDone();
+  const pct = Math.round((done / TOTAL) * 100);
+
+  document.getElementById('global-bar').style.width = pct + '%';
+  document.getElementById('global-pct').textContent = pct + '%';
+
+  const level = getLevel(pct);
+  const badge = document.getElementById('level-badge');
+  const dot = document.getElementById('level-dot');
+  badge.style.color = level.color;
+  badge.style.background = level.bgColor;
+  badge.style.borderColor = level.borderColor;
+  dot.style.background = level.dotColor;
+  document.getElementById('level-label').textContent = level.label;
+  document.getElementById('level-score').textContent = `${done} / ${TOTAL} actions complétées`;
+
+  // chips
+  const chips = document.getElementById('score-chips');
+  chips.innerHTML = '';
+  PHASES.forEach((ph, pi) => {
+    const d = ph.items.filter((_, ii) => state[getKey(pi, ii)]).length;
+    const total = ph.items.length;
+    let cls = 'chip-todo';
+    if (d === total) cls = 'chip-done';
+    else if (d > 0) cls = 'chip-active';
+    chips.innerHTML += `<span class="chip ${cls}">Phase ${pi} · ${d}/${total}</span>`;
+  });
+
+  // check celebration
+  if (pct === 100 && !celebrationShown) {
+    setTimeout(() => {
+      document.getElementById('celebration').classList.add('active');
+      celebrationShown = true;
+      localStorage.setItem('checklist-celebrated', '1');
+      launchConfetti();
+    }, 500);
+  }
+}
+
+function updatePhaseProgress(pi) {
+  const ph = PHASES[pi];
+  const done = ph.items.filter((_, ii) => state[getKey(pi, ii)]).length;
+  const pct = Math.round((done / ph.items.length) * 100);
+  const txt = document.getElementById(`phase-prog-txt-${pi}`);
+  const fill = document.getElementById(`phase-mini-fill-${pi}`);
+  if (txt) txt.textContent = `${done}/${ph.items.length}`;
+  if (fill) {
+    fill.style.width = pct + '%';
+    fill.style.background = ph.color;
+  }
+  // header active state
+  const header = document.getElementById(`phase-header-${pi}`);
+  if (done > 0 && header) header.classList.add('active');
+  else if (header) header.classList.remove('active');
+}
+
+/* ── INTERACTIONS ── */
+function toggleItem(pi, ii) {
+  const key = getKey(pi, ii);
+  state[key] = !state[key];
+  saveState();
+  const el = document.querySelector(`[data-key="${key}"]`);
+  if (el) {
+    el.classList.toggle('done', state[key]);
+    if (state[key]) {
+      el.style.transform = 'scale(1.01)';
+      setTimeout(() => { el.style.transform = ''; }, 200);
+    }
+  }
+  updateGlobal();
+  updatePhaseProgress(pi);
+}
+
+function togglePhase(pi) {
+  const header = document.getElementById(`phase-header-${pi}`);
+  const items = document.getElementById(`phase-items-${pi}`);
+  const isOpen = items.classList.contains('open');
+  items.classList.toggle('open', !isOpen);
+  header.classList.toggle('collapsed', isOpen);
+  if (isOpen) header.classList.remove('active');
+  else if (countPhoneDone(pi) > 0) header.classList.add('active');
+}
+
+function countPhoneDone(pi) {
+  return PHASES[pi].items.filter((_, ii) => state[getKey(pi, ii)]).length;
+}
+
+function resetAll() {
+  if (!confirm('Réinitialiser toute ta progression ?')) return;
+  state = {};
+  saveState();
+  localStorage.removeItem('checklist-celebrated');
+  celebrationShown = false;
+  document.querySelectorAll('.item.done').forEach(el => el.classList.remove('done'));
+  PHASES.forEach((_, pi) => updatePhaseProgress(pi));
+  updateGlobal();
+}
+
+function closeCelebration() {
+  document.getElementById('celebration').classList.remove('active');
+}
+
+function shareProgress() {
+  const done = countDone();
+  const pct = Math.round((done / TOTAL) * 100);
+  const level = getLevel(pct);
+  const text = `🎯 Ma progression Remote-Ready : ${done}/${TOTAL} actions (${pct}%) — Niveau : ${level.label}\n\nJe suis la méthode de @FarikSanogo pour décrocher mes premières missions remote. #RemoteMastery #Remote`;
+  if (navigator.share) {
+    navigator.share({ text }).catch(() => copyToClipboard(text));
+  } else {
+    copyToClipboard(text);
+  }
+}
+
+function copyToClipboard(text) {
+  navigator.clipboard?.writeText(text).then(() => {
+    alert('Texte copié ! Tu peux le coller sur LinkedIn.');
+  }).catch(() => {
+    alert('Copie manuelle : ' + text);
+  });
+}
+
+/* ── CONFETTI ── */
+function launchConfetti() {
+  const colors = ['#9dff09', '#fff', '#e8a030', '#4dabf7'];
+  const container = document.createElement('div');
+  container.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;overflow:hidden';
+  document.body.appendChild(container);
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    const x = Math.random() * 100;
+    const delay = Math.random() * 1.5;
+    const dur = 2.5 + Math.random() * 2;
+    const size = 5 + Math.random() * 7;
+    const rot = Math.random() * 360;
+    p.style.cssText = `position:absolute;left:${x}%;top:-12px;width:${size}px;height:${size}px;background:${c};opacity:.9;transform:rotate(${rot}deg);border-radius:${Math.random() > 0.5 ? '50%' : '2px'};animation:confFall ${dur}s ${delay}s ease-in forwards`;
+    container.appendChild(p);
+  }
+  const s = document.createElement('style');
+  s.textContent = '@keyframes confFall{to{top:110%;opacity:0;transform:rotate(720deg) translateX(40px)}}';
+  document.head.appendChild(s);
+  setTimeout(() => container.remove(), 6000);
+}
+
+/* ── BUILD DOM ── */
+function build() {
+  loadState();
+  const container = document.getElementById('phases-container');
+  PHASES.forEach((ph, pi) => {
+    const done = ph.items.filter((_, ii) => state[getKey(pi, ii)]).length;
+    const phasePct = Math.round((done / ph.items.length) * 100);
+    const isOpen = pi === 0;
+
+    const block = document.createElement('div');
+    block.className = 'phase-block';
+    block.innerHTML = `
+      <div class="phase-header ${done > 0 ? 'active' : ''} ${!isOpen ? 'collapsed' : ''}" id="phase-header-${pi}" onclick="togglePhase(${pi})">
+        <div class="phase-dot phase-dot-${pi}"></div>
+        <div class="phase-info">
+          <div class="phase-name">${ph.name}</div>
+          <div class="phase-days">${ph.days}</div>
+        </div>
+        <div class="phase-right">
+          <div class="phase-mini-bar">
+            <div class="phase-mini-fill" id="phase-mini-fill-${pi}" style="width:${phasePct}%;background:${ph.color}"></div>
+          </div>
+          <div class="phase-progress-txt" id="phase-prog-txt-${pi}">${done}/${ph.items.length}</div>
+          <div class="phase-chevron">▼</div>
+        </div>
+      </div>
+      <div class="phase-items ${isOpen ? 'open' : ''}" id="phase-items-${pi}">
+        ${ph.items.map((item, ii) => `
+          <div class="item ${state[getKey(pi, ii)] ? 'done' : ''}" data-key="${getKey(pi, ii)}" onclick="toggleItem(${pi}, ${ii})">
+            <div class="checkbox"><span class="check-icon">✓</span></div>
+            <div class="item-content">
+              <div class="item-text">${item.text}</div>
+              

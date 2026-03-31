@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack Remote Premium — Ton Accès | Farik SANOGO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c141f;--bg2:#131d2b;--bg3:#1a2538;
+  --accent:#9dff09;--accent-dim:rgba(157,255,9,0.1);--accent-dim2:rgba(157,255,9,0.05);
+  --white:#fff;--muted:rgba(255,255,255,0.45);--muted2:rgba(255,255,255,0.15);
+  --border:rgba(255,255,255,0.07);--radius:16px;
+  --red:#e63946;--orange:#ffa94d;
+}
+html,body{min-height:100vh;background:var(--bg);color:var(--white);font-family:'Syne',sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;align-items:center;padding:0 16px 60px}
+
+/* ── HERO ── */
+.hero{width:100%;max-width:640px;text-align:center;padding:48px 0 32px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;background:var(--accent-dim);border:1px solid rgba(157,255,9,0.3);border-radius:99px;padding:5px 14px;margin-bottom:20px}
+.hero h1{font-size:clamp(26px,5vw,40px);font-weight:800;line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:15px;color:var(--muted);line-height:1.7;max-width:480px;margin:0 auto 28px}
+.hero-author{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;color:var(--muted)}
+.author-badge{width:36px;height:36px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--bg);font-size:13px}
+.author-name{font-weight:700;color:var(--white)}
+
+/* ── STEPS ── */
+.steps{width:100%;max-width:640px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:32px}
+.step-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.step-icon{font-size:22px;margin-bottom:8px}
+.step-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.step-text{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── RESOURCES ── */
+.section-title{width:100%;max-width:640px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.resources{width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+
+.resource-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:0;overflow:hidden;transition:border-color .2s;display:flex;flex-direction:column}
+.resource-card:hover{border-color:var(--muted2)}
+.resource-inner{display:flex;align-items:center;gap:14px;padding:18px 20px}
+.resource-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(157,255,9,0.2);width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.resource-icon{font-size:22px;flex-shrink:0}
+.resource-info{flex:1}
+.resource-tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.resource-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.resource-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.resource-size{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:3px}
+.resource-actions{padding:0 20px 16px;display:flex;gap:8px}
+.btn-dl{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:99px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .15s;border:none}
+.btn-dl:hover{opacity:.88;transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--bg);flex:1}
+.btn-secondary{background:var(--bg3);color:var(--white);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--muted2)}
+
+/* ── BONUS TOOLS ── */
+.tools-grid{width:100%;max-width:640px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:32px}
+.tool-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;transition:border-color .2s}
+.tool-card:hover{border-color:var(--muted2)}
+.tool-icon{font-size:24px;margin-bottom:10px}
+.tool-tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:4px}
+.tool-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.tool-desc{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.btn-tool{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:99px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;transition:opacity .2s;background:var(--bg3);color:var(--white);border:1px solid var(--border)}
+.btn-tool:hover{opacity:.85;border-color:var(--muted2)}
+
+/* ── CTA COACHING ── */
+.cta-coaching{width:100%;max-width:640px;background:linear-gradient(135deg,rgba(157,255,9,0.08),rgba(157,255,9,0.03));border:1px solid rgba(157,255,9,0.2);border-radius:20px;padding:32px 28px;text-align:center;position:relative;overflow:hidden;margin-bottom:24px}
+.cta-coaching::before{content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:200px;height:200px;background:radial-gradient(circle,rgba(157,255,9,0.1),transparent 70%);pointer-events:none}
+.cta-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;background:var(--accent-dim);border:1px solid rgba(157,255,9,0.3);border-radius:99px;padding:4px 12px;margin-bottom:14px}
+.cta-title{font-size:22px;font-weight:800;margin-bottom:10px;line-height:1.25}
+.cta-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px;max-width:400px;margin-left:auto;margin-right:auto}
+.btn-cta{display:inline-flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--bg);background:var(--accent);border:none;border-radius:99px;padding:16px 32px;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .15s;box-shadow:0 0 30px rgba(157,255,9,0.2)}
+.btn-cta:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 0 40px rgba(157,255,9,0.3)}
+
+/* ── FOOTER ── */
+.footer{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);text-align:center;opacity:.5;margin-top:8px}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.resource-card{animation:fadeUp .4s ease both}
+.resource-card:nth-child(1){animation-delay:.05s}
+.resource-card:nth-child(2){animation-delay:.1s}
+.resource-card:nth-child(3){animation-delay:.15s}
+.resource-card:nth-child(4){animation-delay:.2s}
+.resource-card:nth-child(5){animation-delay:.25s}
+.resource-card:nth-child(6){animation-delay:.3s}
+.resource-card:nth-child(7){animation-delay:.35s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:540px){
+  .steps{grid-template-columns:1fr}
+  .tools-grid{grid-template-columns:1fr}
+  .resource-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✦ Pack Remote Premium · Accès Débloqué</div>
+  <h1>Bienvenue dans ton<br><span>Kit Remote Complet</span></h1>
+  <p>Tu as fait le bon choix. Tout ce qu'il te faut pour décrocher tes premières missions remote bien rémunérées est là — télécharge, lis, applique.</p>
+  <div class="hero-author">
+    <div class="author-badge">FS</div>
+    <div>
+      <div class="author-name">Farik SANOGO</div>
+      <div>SMM Manager · Coach Remote</div>
+    </div>
+  </div>
+</div>
+
+<!-- ÉTAPES -->
+<div class="steps">
+  <div class="step-card">
+    <div class="step-icon">📥</div>
+    <div class="step-num">Étape 1</div>
+    <div class="step-text">Télécharge toutes les ressources ci-dessous</div>
+  </div>
+  <div class="step-card">
+    <div class="step-icon">📖</div>
+    <div class="step-num">Étape 2</div>
+    <div class="step-text">Lis le Guide Complet en premier (la base)</div>
+  </div>
+  <div class="step-card">
+    <div class="step-icon">🚀</div>
+    <div class="step-num">Étape 3</div>
+    <div class="step-text">Lance le Plan 30 Jours dès aujourd'hui</div>
+  </div>
+</div>
+
+<!-- GUIDES PDF -->
+<div class="section-title">📚 Guides PDF — Ressources principales</div>
+<div class="resources">
+
+  <div class="resource-card">
+    <div class="resource-inner">
+      <div class="resource-num">01</div>
+      <div class="resource-icon">📘</div>
+      <div class="resource-info">
+        <div class="resource-tag">Guide principal · 35+ pages</div>
+        <div class="resource-name">Remote Mastery — Le Guide Complet</div>
+        <div class="resource-desc">De la compréhension du marché remote à la construction d'une activité 100% indépendante. Stratégies, plateformes, scripts et données sourcées.</div>
+        <div class="resource-size">PDF · ~2 MB</div>
+      </div>
+    </div>
+    <div class="resource-actions">
+      <a class="btn-dl btn-primary" href="/guides/01_Remote_Mastery_Guide.pdf" download>
+        ↓ Télécharger le PDF
+      </a>
+    </div>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-inner">
+      <div class="resource-num">02</div>
+      <div class="resource-icon">💼</div>
+      <div class="resource-info">
+        <div class="resource-tag">Playbook · Scripts prêts à l'emploi</div>
+        <div class="resource-name">LinkedIn & Prospection Playbook</div>
+        <div class="resource-desc">15 scripts de messages LinkedIn testés, templates de posts, système de prospection hebdomadaire et tableau de bord KPIs.</div>
+        <div class="resource-size">PDF · ~1.5 MB</div>
+      </div>
+    </div>
+    <div class="resource-actions">
+      <a class="btn-dl btn-primary" href="/guides/02_LinkedIn_Prospection_Playbook.pdf" download>
+        ↓ Télécharger le PDF
+      </a>
+    </div>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-inner">
+      <div class="resource-num">03</div>
+      <div class="resource-icon">📅</div>
+      <div class="resource-info">
+        <div class="resource-tag">Plan d'action · Jour par jour</div>
+        <div class="resource-name">Plan d'Action 30 Jours Remote-Ready</div>
+        <div class="resource-desc">Chaque journée sur 30 jours avec des tâches concrètes et cochables. De la mise en place du profil à la signature de la première mission.</div>
+        <div class="resource-size">PDF · ~1.5 MB</div>
+      </div>
+    </div>
+    <div class="resource-actions">
+      <a class="btn-dl btn-primary" href="/guides/03_Plan_Action_30_Jours.pdf" download>
+        ↓ Télécharger le PDF
+      </a>
+    </div>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-inner">
+      <div class="resource-num">04</div>
+      <div class="resource-icon">⚖️</div>
+      <div class="resource-info">
+        <div class="resource-tag">Guide · Finances & Protection</div>
+        <div class="resource-name">Tarification, Contrats & Impayés</div>
+        <div class="resource-desc">Grille tarifaire par métier, 4 modèles de facturation, template de contrat complet et protocole en 5 étapes pour récupérer les impayés.</div>
+        <div class="resource-size">PDF · ~1.5 MB</div>
+      </div>
+    </div>
+    <div class="resource-actions">
+      <a class="btn-dl btn-primary" href="/guides/04_Tarification_Contrats_Freelance.pdf" download>
+        ↓ Télécharger le PDF
+      </a>
+    </div>
+  </div>
+
+  <div class="resource-card">
+    <div class="resource-inner">
+      <div class="resource-num">05</div>
+      <div class="resource-icon">🌍</div>
+      <div class="resource-info">
+        <div class="resource-tag">Répertoire · Contacts qualifiés</div>
+        <div class="resource-name">50 Clients Internationaux à Cibler</div>
+        <div class="resource-desc">50 entreprises triées par secteur — profils recherchés, URL directe, taille, politique remote et tips d'approche personnalisés pour chacune.</div>
+        <div class="resource-size">PDF · ~1.5 MB</div>
+      </div>
+    </div>
+    <div class="resource-actions">
+      <a class="btn-dl btn-primary" href="/guides/05_50_Clients_Internationaux.pdf" download>
+        ↓ Télécharger le PDF
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- OUTILS INTERACTIFS -->
+<div class="section-title">🛠️ Outils interactifs — Bonus inclus</div>
+<div class="tools-grid">
+
+  <div class="tool-card">
+    <div class="tool-icon">📊</div>
+    <div class="tool-tag">Outil interactif · HTML</div>
+    <div class="tool-name">Tracker de Missions Remote</div>
+    <div class="tool-desc">Suis toutes tes missions en temps réel — statut, montant, suivi, export CSV. Sauvegarde locale dans le navigateur.</div>
+    <a class="btn-tool" href="/outils/tracker.html" target="_blank">
+      🚀 Ouvrir l'outil
+    </a>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🧮</div>
+    <div class="tool-tag">Outil interactif · HTML</div>
+    <div class="tool-name">Calculateur de Tarif Remote</div>
+    <div class="tool-desc">Entre tes charges et tes heures — l'outil calcule ton tarif minimum viable et te compare au marché.</div>
+    <a class="btn-tool" href="/outils/calculateur.html" target="_blank">
+      🚀 Ouvrir l'outil
+    </a>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">✅</div>
+    <div class="tool-tag">Checklist · Interactive</div>
+    <div class="tool-name">Checklist Remote-Ready</div>
+    <div class="tool-desc">La checklist complète pour évaluer et tracker ta progression vers un profil remote bankable — 50+ points cochables.</div>
+    <a class="btn-tool" href="/outils/checklist.html" target="_blank">
+      🚀 Ouvrir l'outil
+    </a>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">📝</div>
+    <div class="tool-tag">Kit Templates · HTML</div>
+    <div class="tool-name">Kit Templates Remote</div>
+    <div class="tool-desc">Templates de propositions, emails, messages LinkedIn et contrats — copiables en un clic pour chaque situation.</div>
+    <a class="btn-tool" href="/outils/templates.html" target="_blank">
+      🚀 Ouvrir l'outil
+    </a>
+  </div>
+
+</div>
+
+<!-- CTA COACHING -->
+<div class="cta-coaching">
+  <div class="cta-badge">🔥 Coaching 1:1</div>
+  <div class="cta-title">Tu veux aller encore plus vite ?</div>
+  <div class="cta-desc">Discutons de ta situation spécifique — ton métier, tes objectifs, les blocages. En 45 minutes, on construit ton plan d'action personnalisé.</div>
+  <a class="btn-cta" href="https://wa.me/2250748548085?text=Bonjour%20Farik%2C%20j%27ai%20acces%20au%20Pack%20Remote%20Premium%20et%20je%20souhaite%20un%20accompagnement%20personnalise.%20Quand%20pouvons-nous%20echanger%20%3F" target="_blank" rel="noopener">
+    💬 Contacter Farik sur WhatsApp
+  </a>
+</div>
+
+<div class="footer">Pack Remote Premium · © 2025-2026 Farik SANOGO · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bfd9decdd6d4ccded1d0d8d0ffd8d2ded6d391dcd0d2">[email&#160;protected]</a></div>
+
+<script>
+// Confetti léger à l'ouverture
+(function(){
+  const colors = ['#9dff09','#fff','#ffa94d'];
+  const container = document.createElement('div');
+  container.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden';
+  document.body.appendChild(container);
+  for(let i=0;i<40;i++){
+    const p = document.createElement('div');
+    const c = colors[Math.floor(Math.random()*colors.length)];
+    const x = Math.random()*100;
+    const delay = Math.random()*2;
+    const dur = 2 + Math.random()*2;
+    const size = 4 + Math.random()*6;
+    p.style.cssText = `position:absolute;left:${x}%;top:-10px;width:${size}px;height:${size}px;background:${c};border-radius:${Math.random()>0.5?'50%':'2px'};opacity:.8;animation:fall ${dur}s ${delay}s ease-in forwards`;
+    container.appendChild(p);
+  }
+  const style = document.cre

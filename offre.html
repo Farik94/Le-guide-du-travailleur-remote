@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack Remote Premium — Ce que tu obtiens · Farik SANOGO</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.cinetpay.com/seamless/main.js"></script>
+<style>
+/* ── DESIGN TOKENS ── */
+:root {
+  --bg:#0c141f; --bg2:#131d2b; --bg3:#1a2538;
+  --accent:#9dff09; --accent-dim:rgba(157,255,9,0.12); --accent-dim2:rgba(157,255,9,0.05);
+  --white:#fff; --muted:rgba(255,255,255,0.48); --muted2:rgba(255,255,255,0.2);
+  --border:rgba(255,255,255,0.08); --radius:14px;
+  --red:#e05252; --amber:#e8a030; --green:#3a9e6a; --blue:#4dabf7;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html,body { min-height:100vh; background:var(--bg); font-family:'Syne',sans-serif; color:var(--white); -webkit-font-smoothing:antialiased; }
+body { display:flex; flex-direction:column; align-items:center; padding:0 16px 80px; }
+
+/* ── HEADER ── */
+.header { width:100%; max-width:680px; display:flex; align-items:center; justify-content:space-between; padding:24px 0 20px; }
+.logo { display:flex; align-items:center; gap:10px; }
+.logo-badge { width:36px; height:36px; background:var(--accent); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:13px; font-weight:500; color:var(--bg); }
+.logo-name { font-size:13px; font-weight:700; }
+.logo-role { font-size:10px; color:var(--muted); font-family:'DM Mono',monospace; margin-top:1px; }
+.back-link { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); text-decoration:none; transition:color .2s; }
+.back-link:hover { color:var(--white); }
+
+/* ── HERO ── */
+.hero { width:100%; max-width:680px; text-align:center; padding:40px 0 32px; position:relative; }
+.hero-glow { position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:500px; height:300px; background:radial-gradient(ellipse,rgba(157,255,9,0.07) 0%,transparent 70%); pointer-events:none; }
+.hero-score-pill { display:none; align-items:center; justify-content:center; gap:8px; font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); background:var(--accent-dim); border:1px solid rgba(157,255,9,0.25); border-radius:99px; padding:5px 16px; margin:0 auto 20px; width:fit-content; }
+.hero-score-pill.visible { display:flex; }
+.hero-pretitle { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.14em; color:var(--accent); text-transform:uppercase; margin-bottom:14px; }
+.hero-title { font-size:clamp(30px,6vw,52px); font-weight:800; line-height:1.1; letter-spacing:-1px; margin-bottom:16px; }
+.hero-title span { color:var(--accent); }
+.hero-sub { font-size:15px; color:var(--muted); line-height:1.75; max-width:520px; margin:0 auto 32px; }
+
+/* ── PROOF BAR ── */
+.proof-bar { width:100%; max-width:680px; display:flex; gap:0; background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:14px; }
+.proof-item { flex:1; padding:16px 12px; text-align:center; border-right:1px solid var(--border); }
+.proof-item:last-child { border-right:none; }
+.proof-num { font-size:22px; font-weight:800; color:var(--accent); line-height:1; margin-bottom:4px; }
+.proof-label { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:.04em; }
+
+/* ── SECTION TITLE ── */
+.section-title { width:100%; max-width:680px; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase; margin:32px 0 14px; display:flex; align-items:center; gap:10px; }
+.section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ── RESOURCE CARDS ── */
+.resources { width:100%; max-width:680px; display:flex; flex-direction:column; gap:10px; }
+.res-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:20px; display:flex; gap:16px; align-items:flex-start; transition:border-color .2s; }
+.res-card:hover { border-color:var(--muted2); }
+.res-icon-wrap { width:44px; height:44px; background:var(--accent-dim); border:1px solid rgba(157,255,9,0.2); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.res-body { flex:1; }
+.res-tag { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:4px; }
+.res-title { font-size:15px; font-weight:700; margin-bottom:5px; }
+.res-desc { font-size:12px; color:var(--muted); line-height:1.65; }
+.res-pills { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.res-pill { font-family:'DM Mono',monospace; font-size:9px; padding:2px 8px; border-radius:99px; background:var(--bg3); border:1px solid var(--border); color:var(--muted); }
+
+/* ── TOOLS GRID ── */
+.tools-grid { width:100%; max-width:680px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.tool-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:18px; transition:border-color .2s; }
+.tool-card:hover { border-color:var(--muted2); }
+.tool-icon { font-size:22px; margin-bottom:10px; }
+.tool-tag { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:5px; }
+.tool-title { font-size:13px; font-weight:700; margin-bottom:4px; }
+.tool-desc { font-size:11px; color:var(--muted); line-height:1.6; }
+
+/* ── TESTIMONIAL / OBJECTION ── */
+.objections { width:100%; max-width:680px; display:flex; flex-direction:column; gap:10px; }
+.obj-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; display:flex; gap:14px; align-items:flex-start; }
+.obj-q { font-size:14px; font-weight:700; margin-bottom:5px; }
+.obj-a { font-size:13px; color:var(--muted); line-height:1.65; }
+.obj-icon { font-size:20px; flex-shrink:0; margin-top:2px; }
+
+/* ── AUTHOR CARD ── */
+.author-card { width:100%; max-width:680px; background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:24px; display:flex; gap:18px; align-items:flex-start; }
+.author-avatar { width:52px; height:52px; background:var(--accent); border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--bg); font-size:18px; flex-shrink:0; }
+.author-name { font-size:16px; font-weight:800; margin-bottom:3px; }
+.author-role { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); margin-bottom:10px; letter-spacing:.06em; }
+.author-bio { font-size:13px; color:var(--muted); line-height:1.7; }
+
+/* ── STICKY CTA ── */
+.cta-sticky { width:100%; max-width:680px; position:sticky; bottom:16px; z-index:50; margin-top:32px; }
+.cta-box { background:linear-gradient(135deg,rgba(157,255,9,0.1),rgba(157,255,9,0.04)); border:1px solid rgba(157,255,9,0.25); border-radius:20px; padding:24px 28px; display:flex; align-items:center; gap:20px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 16px 48px rgba(0,0,0,0.5); }
+.cta-left { flex:1; min-width:0; }
+.cta-price-row { display:flex; align-items:baseline; gap:10px; margin-bottom:4px; }
+.cta-price-old { font-family:'DM Mono',monospace; font-size:12px; color:var(--muted); text-decoration:line-through; }
+.cta-price { font-size:28px; font-weight:800; color:var(--accent); line-height:1; }
+.cta-currency { font-family:'DM Mono',monospace; font-size:13px; color:var(--muted); }
+.cta-badge { display:inline-block; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.08em; color:var(--bg); background:var(--amber); border-radius:99px; padding:2px 8px; margin-left:8px; font-weight:500; }
+.cta-sub { font-size:12px; color:var(--muted); line-height:1.5; }
+.btn-cta { flex-shrink:0; background:var(--accent); color:var(--bg); font-family:'Syne',sans-serif; font-size:15px; font-weight:700; padding:16px 28px; border:none; border-radius:14px; cursor:pointer; transition:opacity .2s,transform .15s; box-shadow:0 0 28px rgba(157,255,9,0.25); white-space:nowrap; display:flex; align-items:center; gap:8px; }
+.btn-cta:hover { opacity:.9; transform:translateY(-2px); }
+.btn-cta:active { transform:scale(.97); }
+.btn-cta:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+.btn-cta .spinner { width:16px; height:16px; border:2px solid rgba(12,20,31,0.3); border-top-color:var(--bg); border-radius:50%; animation:spin .7s linear infinite; display:none; }
+.btn-cta.loading .spinner { display:block; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ── PAYMENT METHODS ── */
+.methods-row { width:100%; max-width:680px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+.method-pill { display:flex; align-items:center; gap:6px; padding:5px 12px; background:var(--bg2); border:1px solid var(--border); border-radius:99px; font-size:11px; font-weight:600; }
+.method-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.dot-wave { background:#1B91C7; } .dot-om { background:#FF6300; } .dot-mtn { background:#FFCB05; } .dot-card { background:var(--green); }
+
+/* ── TRUST ── */
+.trust-row { width:100%; max-width:680px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-top:14px; }
+.trust-item { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); display:flex; align-items:center; gap:5px; }
+.trust-dot { width:4px; height:4px; border-radius:50%; background:var(--green); flex-shrink:0; }
+
+/* ── TOAST ── */
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--bg2); border:1px solid var(--border); border-radius:99px; padding:10px 20px; font-size:13px; opacity:0; transition:all .3s; pointer-events:none; white-space:nowrap; z-index:200; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.toast.error { border-color:rgba(224,82,82,0.4); color:var(--red); }
+.toast.success { border-color:rgba(157,255,9,0.3); color:var(--accent); }
+
+.footer { margin-top:40px; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); text-align:center; opacity:.5; }
+
+@media(max-width:540px) {
+  .proof-bar { flex-wrap:wrap; }
+  .proof-item { flex:1 1 45%; border-bottom:1px solid var(--border); }
+  .tools-grid { grid-template-columns:1fr; }
+  .cta-box { flex-direction:column; gap:14px; }
+  .btn-cta { width:100%; justify-content:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-badge">FS</div>
+    <div>
+      <div class="logo-name">Farik SANOGO</div>
+      <div class="logo-role">SMM Manager · Coach Remote</div>
+    </div>
+  </div>
+  <a class="back-link" href="/" id="back-link">← Retour aux résultats</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-score-pill" id="score-pill"></div>
+  <div class="hero-pretitle">✦ Pack Remote Premium · Accès immédiat</div>
+  <h1 class="hero-title">Tout ce qu'il te faut pour<br>décrocher des missions<br><span>remote bien rémunérées.</span></h1>
+  <p class="hero-sub">Guides, scripts, outils et templates — conçus pour les professionnels francophones qui veulent passer à l'action, pas juste apprendre.</p>
+</div>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item">
+    <div class="proof-num">150+</div>
+    <div class="proof-label">Métiers couverts</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">15</div>
+    <div class="proof-label">Scripts LinkedIn prêts</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">50</div>
+    <div class="proof-label">Clients à cibler</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">30j</div>
+    <div class="proof-label">Plan jour par jour</div>
+  </div>
+</div>
+
+<!-- GUIDES -->
+<div class="section-title">📚 Les 5 guides PDF</div>
+<div class="resources">
+
+  <div class="res-card">
+    <div class="res-icon-wrap">📘</div>
+    <div class="res-body">
+      <div class="res-tag">Guide principal · 35+ pages</div>
+      <div class="res-title">Remote Mastery — Le Guide Complet</div>
+      <div class="res-desc">De la compréhension du marché remote à la construction d'une activité 100% indépendante. Plateformes, personal branding, propositions gagnantes, négociation tarifaire — tout est là.</div>
+      <div class="res-pills">
+        <span class="res-pill">Marché remote 2025</span>
+        <span class="res-pill">LinkedIn SEO</span>
+        <span class="res-pill">Plateformes</span>
+        <span class="res-pill">Négociation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="res-card">
+    <div class="res-icon-wrap">💼</div>
+    <div class="res-body">
+      <div class="res-tag">Playbook · Scripts prêts à copier</div>
+      <div class="res-title">LinkedIn & Prospection Playbook</div>
+      <div class="res-desc">15 scripts de messages LinkedIn testés, templates de posts qui génèrent de l'engagement, système de prospection en 90 min/semaine et tableau de bord KPIs pour suivre tes résultats.</div>
+      <div class="res-pills">
+        <span class="res-pill">Cold outreach</span>
+        <span class="res-pill">Follow-up</span>
+        <span class="res-pill">Upsell</span>
+        <span class="res-pill">KPIs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="res-card">
+    <div class="res-icon-wrap">📅</div>
+    <div class="res-body">
+      <div class="res-tag">Plan d'action · Jour par jour</div>
+      <div class="res-title">Plan d'Action 30 Jours Remote-Ready</div>
+      <div class="res-desc">Chaque journée sur 30 jours avec des tâches concrètes et cochables. De la mise en place du profil à la signature de ta première mission. 45 à 90 minutes par jour suffisent.</div>
+      <div class="res-pills">
+        <span class="res-pill">Phase fondations</span>
+        <span class="res-pill">Phase activation</span>
+        <span class="res-pill">Phase conversion</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="res-card">
+    <div class="res-icon-wrap">⚖️</div>
+    <div class="res-body">
+      <div class="res-tag">Guide · Finances & Protection</div>
+      <div class="res-title">Tarification, Contrats & Impayés</div>
+      <div class="res-desc">Calcule ton tarif minimum viable, choisis entre les 4 modèles de facturation, utilise le template de contrat complet en 10 clauses et applique le protocole anti-impayés en 5 étapes.</div>
+      <div class="res-pills">
+        <span class="res-pill">Grille tarifaire</span>
+        <span class="res-pill">Template contrat</span>
+        <span class="res-pill">Script négociation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="res-card">
+    <div class="res-icon-wrap">🌍</div>
+    <div class="res-body">
+      <div class="res-tag">Répertoire · Contacts qualifiés</div>
+      <div class="res-title">50 Clients Internationaux à Cibler</div>
+      <div class="res-desc">50 entreprises triées par secteur — profils recherchés, URL directe, politique remote et tip d'approche personnalisé pour chacune. Automattic, Shopify, Deel, Andela, Wave, Flutterwave…</div>
+      <div class="res-pills">
+        <span class="res-pill">Tech & Dev</span>
+        <span class="res-pill">Marketing</span>
+        <span class="res-pill">Afrique & LATAM</span>
+        <span class="res-pill">Finance</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOOLS -->
+<div class="section-title">🛠️ Les 4 outils interactifs HTML</div>
+<div class="tools-grid">
+
+  <div class="tool-card">
+    <div class="tool-icon">✅</div>
+    <div class="tool-tag">Outil interactif</div>
+    <div class="tool-title">Checklist Remote-Ready</div>
+    <div class="tool-desc">47 actions en 4 phases, système de progression par niveaux, célébration à 100%. Ta feuille de route cochable vers le premier contrat.</div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">📊</div>
+    <div class="tool-tag">Outil interactif</div>
+    <div class="tool-title">Tracker de Missions</div>
+    <div class="tool-desc">Suivi de toutes tes missions en temps réel — statut, montant, deadlines. Export CSV intégré. Sauvegarde locale dans le navigateur.</div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🧮</div>
+    <div class="tool-tag">Calculateur</div>
+    <div class="tool-title">Calculateur de Tarif</div>
+    <div class="tool-desc">Entre tes charges mensuelles, l'outil calcule ton tarif minimum viable et te positionne par rapport au marché par métier.</div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">📝</div>
+    <div class="tool-tag">Templates copiables</div>
+    <div class="tool-title">Kit Templates Remote</div>
+    <div class="tool-desc">Propositions Upwork, emails de suivi, messages LinkedIn, contrat type — copiables en un clic pour chaque situation client.</div>
+  </div>
+
+</div>
+
+<!-- OBJECTIONS -->
+<div class="section-title">💬 Questions fréquentes</div>
+<div class="objections">
+
+  <div class="obj-card">
+    <div class="obj-icon">🌍</div>
+    <div>
+      <div class="obj-q">Est-ce que ça marche depuis la Côte d'Ivoire, le Sénégal ou le Maroc ?</div>
+      <div class="obj-a">Oui. Le pack est conçu spécifiquement pour les professionnels francophones africains. Les plateformes, les marchés cibles, les scripts et les outils de paiement sont tous adaptés à notre réalité.</div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-icon">🎯</div>
+    <div>
+      <div class="obj-q">Je débute — est-ce que le pack est fait pour moi ?</div>
+      <div class="obj-a">Oui. Le Plan 30 Jours commence exactement là où tu es. La checklist te guide étape par étape. Et si tu bloques, tu as accès direct à Farik sur WhatsApp.</div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-icon">⚡</div>
+    <div>
+      <div class="obj-q">Quand est-ce que j'ai accès après le paiement ?</div>
+      <div class="obj-a">Immédiatement. Dès que le paiement est confirmé par CinetPay, tu es redirigé(e) vers la page d'accès avec tous les téléchargements disponibles — guides PDF et outils HTML.</div>
+    </div>
+  </div>
+
+  <div class="obj-card">
+    <div class="obj-icon">🔒</div>
+    <div>
+      <div class="obj-q">Le paiement est-il sécurisé ?</div>
+      <div class="obj-a">Le paiement est géré par CinetPay, la plateforme de paiement de référence en Afrique de l'Ouest. Wave CI, Orange Money, MTN MoMo et carte bancaire sont acceptés.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- AUTHOR -->
+<div class="section-title">👤 Qui a créé ce pack ?</div>
+<div class="author-card">
+  <div class="author-avatar">FS</div>
+  <div>
+    <div class="author-name">Farik SANOGO</div>
+    <div class="author-role">SMM Manager · Remote Worker · Coach Remote</div>
+    <div class="author-bio">Ce pack est le fruit de plusieurs années d'expérience en travail à distance et d'échanges avec des centaines de professionnels africains qui ont réussi à décrocher des missions remote bien rémunérées. Chaque outil, chaque script et chaque chiffre a été testé et vérifié. Pas de théorie abstraite — que de l'actionnable.</div>
+  </div>
+</div>
+
+<!-- STICKY CTA -->
+<div class="cta-sticky">
+  <div class="cta-box">
+    <div class="cta-left">
+      <div class="cta-price-row">
+        <span class="cta-price-old">25 000 XOF</span>
+        <span class="cta-price">10 000</span>
+        <span class="cta-currency">XOF</span>
+        <span class="cta-badge">−60%</span>
+      </div>
+      <div class="cta-sub">Accès immédiat · 5 guides + 4 outils · Offre de lancement</div>
+    </div>
+    <button class="btn-cta" id="btn-cta" onclick="pay()">
+      <div class="spinner"></div>
+      <span>🔓 Obtenir le Pack</span>
+    </button>
+  </div>
+</div>
+
+<!-- PAYMENT METHODS -->
+<div class="methods-row">
+  <div class="method-pill"><div class="method-dot dot-wave"></div>Wave CI</div>
+  <div class="method-pill"><div class="method-dot dot-om"></div>Orange Money</div>
+  <div class="method-pill"><div class="method-dot dot-mtn"></div>MTN MoMo</div>
+  <div class="method-pill"><div class="method-dot dot-card"></div>Carte bancaire</div>
+</div>
+
+<!-- TRUST -->
+<div class="trust-row">
+  <div class="trust-item"><div class="trust-dot"></div>Paiement sécurisé CinetPay</div>
+  <div class="trust-item"><div class="trust-dot"></div>Accès immédiat après paiement</div>
+  <div class="trust-item"><div class="trust-dot"></div>Support WhatsApp inclus</div>
+</div>
+
+<div class="footer">Pack Remote Premium · © 2025–2026 Farik SANOGO · fariksanogo@gmail.com</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   ⚠️  CONFIGURATION CINETPAY — À REMPLIR AVANT LIVE
+
+   1. Crée un compte sur https://cinetpay.com
+   2. Dashboard → Mes sites → Ajouter un site
+   3. Copie ton APIKEY et SITE_ID ci-dessous
+   mode: 'TEST' → 'PRODUCTION' quand c'est prêt
+   ═══════════════════════════════════════════════════ */
+const CP = {
+  apikey:  'VOTRE_APIKEY_CINETPAY',   // ← remplacer
+  site_id: 'VOTRE_SITE_ID_CINETPAY',  // ← remplacer
+  mode:    'TEST',                      // ← 'PRODUCTION' en live
+};
+
+/* ── Lire les params URL (passés par index.html) ── */
+const params = new URLSearchParams(window.location.search);
+const user = {
+  score:  params.get('score')  || '',
+  prenom: params.get('prenom') || '',
+  nom:    params.get('nom')    || '',
+  email:  params.get('email')  || '',
+  phone:  params.get('phone')  || '',
+};
+
+/* Afficher le score si présent */
+if (user.score) {
+  const pill = document.getElementById('score-pill');
+  pill.textContent = '✦ Ton score : ' + user.score + '/100 — voici ce qui va tout changer';
+  pill.classList.add('visible');
+}
+
+/* Personnaliser le CTA avec le prénom */
+if (user.prenom) {
+  document.querySelector('#btn-cta span').textContent = '🔓 ' + user.prenom + ', obtenir le Pack';
+  document.getElementById('back-link').href = '/';
+}
+
+/* ── Paiement CinetPay ── */
+function pay() {
+  const btn = document.getElementById('btn-cta');
+  btn.disabled = true;
+  btn.classList.add('loading');
+
+  CinetPay.setConfig({
+    apikey:  CP.apikey,
+    site_id: CP.site_id,
+    mode:    CP.mode,
+  });
+
+  CinetPay.getCheckout({
+    transaction_id:        'RM' + Date.now(),
+    amount:                10000,
+    currency:              'XOF',
+    channels:              'ALL',
+    description:           'Pack Remote Premium — Farik SANOGO',
+    customer_name:         user.prenom,
+    customer_surname:      user.nom,
+    customer_email:        user.email,
+    customer_phone_number: user.phone,
+    customer_address:      'Abidjan',
+    customer_city:         'Abidjan',
+    customer_country:      'CI',
+    customer_state:        'CI',
+    customer_zip_code:     '00225',
+  });
+
+  /* Paiement accepté → accès immédiat */
+  CinetPay.waitResponse(function(data) {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    if (data.status === 'ACCEPTED') {
+      showToast('✓ Paiement accepté ! Redirection…', 'success');
+      setTimeout(() => { window.location.href = '/acces.html'; }, 1200);
+    } else {
+      showToast('Paiement annulé ou refusé. Réessaie.', 'error');
+    }
+  });
+
+  CinetPay.onError(function() {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    showToast('Erreur de connexion. Contacte-moi sur WhatsApp.', 'error');
+  });
+}
+
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+</script>
+</body>
+</html>
